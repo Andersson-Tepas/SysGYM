@@ -1,6 +1,19 @@
+using Microsoft.EntityFrameworkCore;
+using SysGym.Infrastructure.Data;
+using Pomelo.EntityFrameworkCore.MySql;
+using SysGym.Infrastructure.Repositories;
+using SysGym.Application.Services;
+using SysGym.Domain.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
+builder.Services.AddDbContext<AppDBContext>(options =>
+    options.UseMySql(builder.Configuration.GetConnectionString("DefaultConnection"),
+    new MySqlServerVersion(new Version(8, 0, 36)),
+    mySqlOptions => mySqlOptions.EnableRetryOnFailure()));
+
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
